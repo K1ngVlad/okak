@@ -1,0 +1,326 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+}
+
+body {
+  font-family: 'Courier New', Courier, monospace;
+  color: #e0e0e0;
+}
+
+#root {
+  position: relative;
+}
+
+.game-canvas-wrapper {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: none;
+}
+
+.hud-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px;
+  user-select: none;
+}
+
+.hud-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.hud-room-number {
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #aaa;
+  text-shadow: 0 0 8px rgba(0,0,0,0.8);
+}
+
+.hud-coins {
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: #f0c060;
+  text-shadow: 0 0 8px rgba(0,0,0,0.8);
+}
+
+.hud-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.hp-bar-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hp-label {
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: #aaa;
+  width: 20px;
+}
+
+.hp-bar-outer {
+  width: 180px;
+  height: 8px;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.hp-bar-inner {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.3s ease, background-color 0.5s ease;
+}
+
+.inventory-bar {
+  display: flex;
+  gap: 6px;
+}
+
+.inventory-slot {
+  width: 52px;
+  height: 52px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: #aaa;
+  gap: 2px;
+  position: relative;
+  cursor: pointer;
+  pointer-events: all;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.inventory-slot.active {
+  border-color: rgba(255,255,255,0.7);
+  background: rgba(255,255,255,0.08);
+}
+
+.inventory-slot .slot-number {
+  position: absolute;
+  top: 2px;
+  left: 4px;
+  font-size: 9px;
+  color: #666;
+}
+
+.inventory-slot .slot-icon {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.inventory-slot .slot-name {
+  font-size: 8px;
+  color: #888;
+  text-align: center;
+  line-height: 1;
+}
+
+.inventory-slot .slot-battery {
+  position: absolute;
+  bottom: 2px;
+  right: 3px;
+  font-size: 8px;
+  color: #f0c060;
+}
+
+.crosshair {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.crosshair::before,
+.crosshair::after {
+  content: '';
+  position: absolute;
+  background: rgba(255,255,255,0.7);
+}
+
+.crosshair::before {
+  width: 1px;
+  height: 12px;
+  top: -6px;
+  left: 0;
+}
+
+.crosshair::after {
+  width: 12px;
+  height: 1px;
+  left: -6px;
+  top: 0;
+}
+
+.interact-prompt {
+  position: absolute;
+  top: 55%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0,0,0,0.6);
+  border: 1px solid rgba(255,255,255,0.2);
+  padding: 4px 12px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  color: #ddd;
+  pointer-events: none;
+}
+
+.flash-message {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: #ff6060;
+  text-shadow: 0 0 12px rgba(255,60,60,0.8);
+  pointer-events: none;
+  animation: flash-fade 2s ease forwards;
+}
+
+@keyframes flash-fade {
+  0% { opacity: 1; }
+  70% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.screen-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.main-menu {
+  background: #000;
+}
+
+.main-menu h1 {
+  font-size: 64px;
+  letter-spacing: 8px;
+  text-transform: uppercase;
+  color: #cc3333;
+  text-shadow: 0 0 30px rgba(200,30,30,0.6), 0 0 60px rgba(200,30,30,0.3);
+  font-family: 'Courier New', monospace;
+  font-weight: 700;
+}
+
+.main-menu p {
+  font-size: 13px;
+  letter-spacing: 3px;
+  color: #555;
+  text-transform: uppercase;
+}
+
+.menu-btn {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.3);
+  color: #ddd;
+  font-family: 'Courier New', monospace;
+  font-size: 14px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 10px 32px;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+
+.menu-btn:hover {
+  border-color: #cc3333;
+  color: #ff6060;
+  background: rgba(200,30,30,0.1);
+}
+
+.death-screen {
+  background: rgba(0,0,0,0.9);
+}
+
+.death-screen h2 {
+  font-size: 48px;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: #cc3333;
+  font-family: 'Courier New', monospace;
+  font-weight: 700;
+}
+
+.death-screen .death-room {
+  font-size: 14px;
+  letter-spacing: 3px;
+  color: #666;
+  text-transform: uppercase;
+}
+
+.pause-menu {
+  background: rgba(0,0,0,0.85);
+}
+
+.pause-menu h2 {
+  font-size: 32px;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: #ddd;
+  font-family: 'Courier New', monospace;
+}
+
+.key-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #f0c060;
+  font-size: 12px;
+}
+
+.key-indicator::before {
+  content: '🔑';
+}
+
+.heartbeat-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  animation: heartbeat-pulse 0.8s ease-in-out infinite;
+  background: radial-gradient(ellipse at center, transparent 60%, rgba(200,0,0,0.15) 100%);
+}
+
+@keyframes heartbeat-pulse {
+  0%, 100% { opacity: 0; }
+  50% { opacity: 1; }
+}
+
+canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
